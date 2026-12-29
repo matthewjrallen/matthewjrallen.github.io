@@ -1,4 +1,7 @@
 <header class="site-header">
-  <a href="/">{{ site.name }}</a>
+  <a href="/" class="site-header__logo">
+		{% include "svg/logo.svg" %}
+		{{ site.name }}
+	</a>
   {% include "components/navigation.njk" %}
 </header>

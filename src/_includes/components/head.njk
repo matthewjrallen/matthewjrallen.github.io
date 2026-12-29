@@ -5,5 +5,16 @@
 {% for icon in site.icons %}
 <link rel="{{ icon.rel }}" href="{{ icon.href }}"{% if icon.type %} type="{{ icon.type }}"{% endif %}{% if icon.sizes %} sizes="{{ icon.sizes }}"{% endif %}>
 {% endfor %}
+{# Prevents a flash of the expanded mobile navigation. The links reappear if main.js does not initialise. #}
+<script>
+  (() => {
+    const root = document.documentElement;
+    const reveal = () => root.classList.remove("is-navigation-pending");
+    root.classList.add("is-navigation-pending");
+    // Module scripts run before DOMContentLoaded; the timeout covers a stalled request.
+    document.addEventListener("DOMContentLoaded", reveal);
+    setTimeout(reveal, 4000);
+  })();
+</script>
 <link rel="stylesheet" href="/assets/css/main.css">
 <script type="module" src="/assets/js/main.js"></script>

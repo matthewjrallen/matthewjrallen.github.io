@@ -1,0 +1,41 @@
+.ma-brand-mark {
+	display: block;
+	block-size: auto;
+
+	.ma-tile--accent {
+		fill: var(--color-accent);
+	}
+
+	.ma-tile--soft {
+		fill: var(--color-soft);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ma-brand-mark .ma-tile {
+		animation: ma-tile-reveal 720ms ease-in-out both;
+		transition: fill 200ms ease-out;
+
+		&:nth-of-type(2) {
+			animation-delay: 100ms;
+		}
+
+		&:nth-of-type(3) {
+			animation-delay: 200ms;
+		}
+
+		&:nth-of-type(4) {
+			animation-delay: 300ms;
+		}
+	}
+}
+
+@keyframes ma-tile-reveal {
+	from {
+		opacity: 0.68;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

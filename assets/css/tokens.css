@@ -26,6 +26,7 @@
   --text-project-title: 2rem;
   --text-expertise-title: 1.75rem;
   --text-wordmark: 1.5rem;
+  --text-wordmark-compact: 1.3125rem;
   --text-lead: 1.3125rem;
   --text-card-body: 1.25rem;
   --text-body: 1.125rem;
@@ -35,6 +36,8 @@
   --text-eyebrow: 0.875rem;
   --text-meta: 0.8125rem;
   --text-tag: 0.75rem;
+
+  --brand-mark-size: 2rem;
 
   /* Line heights */
   --line-height-display: 1.0556;
@@ -76,6 +79,7 @@
   --container-max: 77rem;
   --container-gutter: clamp(1.25rem, 4vw, 3rem);
   --header-height: 6.25rem;
+  --touch-target: 2.75rem;
 
   /* Corner radii */
   --radius-button: 0.75rem;
@@ -87,4 +91,6 @@
   /* Motion */
   --card-hover-lift: -4px;
   --card-transition: 200ms ease-out;
+  --nav-transition-open: 225ms ease-out;
+  --nav-transition-close: 175ms ease-out;
 }

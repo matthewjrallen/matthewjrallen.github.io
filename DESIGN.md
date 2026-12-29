@@ -80,7 +80,7 @@ Display, H1 and H2 are fluid. The fluid minimum sizes and the H4–H6 specificat
 | Lead paragraph | Atkinson Hyperlegible | 21px | 400 | 1.6 | `.lead` |
 | Card description | Atkinson Hyperlegible | 20px | 400 | | With components |
 | Footer links | Atkinson Hyperlegible | 14px | 400 | 1.5 | With components |
-| Wordmark | Manrope | 24px | 700 | | With components |
+| Wordmark | Manrope | 24px (21px below 22.5rem) | 700 | | `.site-header__logo` |
 | Project title | Manrope | 32px | 700 | | With components |
 | Expertise title | Manrope | 28px | 700 | | With components |
 | Contact heading | Manrope | 40px (fluid) | 700 | | With components |
@@ -130,7 +130,7 @@ Each state sets the matching CSS `color-scheme`. The dark values appear twice in
 | `assets/css/themes.css` | Semantic colours and shadows for light and dark |
 | `assets/css/fonts.css` | `@font-face` declarations |
 
-The CSS files hold the token values. Name groups are `--font-*`, `--weight-*`, `--text-*`, `--line-height-*`, `--letter-spacing-*`, `--space-*`, `--container-*`, `--header-height`, `--radius-*`, `--card-*`, `--color-*` and `--shadow-*`.
+The CSS files hold the token values. Name groups are `--font-*`, `--weight-*`, `--text-*`, `--line-height-*`, `--letter-spacing-*`, `--space-*`, `--container-*`, `--header-height`, `--touch-target`, `--radius-*`, `--card-*`, `--nav-*`, `--color-*` and `--shadow-*`.
 
 Fluid values:
 
@@ -207,9 +207,11 @@ Linked cards only:
 
 Static cards do not lift. Hero surfaces, contact panels, navigation and buttons stay flat unless a later decision says otherwise.
 
+The mobile navigation has its own motion; see [Header and navigation](#header-and-navigation).
+
 ## 11. Component design measurements
 
-For later implementation; none of these components is built yet.
+For later implementation; apart from the [header and navigation](#header-and-navigation), none of these components is built yet.
 
 | Item | Measurement |
 |---|---|
@@ -227,11 +229,64 @@ For later implementation; none of these components is built yet.
 | Project grid (desktop) | Two columns |
 | Expertise grid (desktop) | Three columns |
 
+### Header and navigation
+
+Implemented in `header.css`, `navigation.css` and `assets/js/modules/navigation.js`. Desktop and mobile share one set of markup. The header is flat, has a 1px `--color-line` bottom border and is not sticky.
+
+**Breakpoint: 48rem** (768px at the default text size). The logo and five links need about 43rem, and about 47.5rem with the proposed Tools item. Because it is in rem, larger default text switches to the mobile layout sooner. The value appears in `navigation.css`, `header.css` and `navigation.js`; change them together.
+
+| | Below 48rem | 48rem and above |
+|---|---|---|
+| Layout | Logo left, toggle right; links in a vertical list below | Logo left, links in a row on the right |
+| Header block padding | `--space-4` above; `--space-4` row gap below the logo row | `--space-4` above and below |
+| Wordmark | May wrap; `--text-wordmark-compact` below 22.5rem, so it fits beside the toggle at 320px | `--text-wordmark`, one line |
+| Link spacing | `--space-3` block padding (54px rows), 1px `--color-line` above each | `--space-4` between links |
+
+Links use the navigation typography (Atkinson Hyperlegible, 18px, 400, 1.65).
+
+| State | Appearance |
+|---|---|
+| Default | `--color-muted`, no underline |
+| Hover (hover-capable devices) | `--color-accent`, 1px underline |
+| Current page or section (`aria-current`) | `--color-accent`, 2px underline, so it does not rely on colour alone |
+| Pressed (mobile) | `--color-accent` on a 10% accent tint, `--radius-button` |
+| Focus | 2px `--color-focus` outline; inset on mobile links |
+
+**Toggle:** a visible "Menu" label ("Close" when open) followed by a two-line icon that becomes an X. It has no resting background or border.
+
+- Button label typography (Manrope, 18px, 500, 1.3) in `--color-ink`; accent on hover; a 10% accent tint while pressed.
+- At least `--touch-target` (44px) high and wide, with `--space-2` inline padding. The icon aligns with the content gutter.
+- Icon: 20px box, two 2px lines in `currentColor`, 6px between their centres.
+- Both labels occupy the same space, so changing them moves nothing.
+
+**Motion:** the links expand in normal flow (`grid-template-rows: 0fr` to `1fr`) with a fade, pushing content down. The icon moves with them.
+
+| Token | Value |
+|---|---|
+| `--nav-transition-open` | 225ms ease-out |
+| `--nav-transition-close` | 175ms ease-out |
+
+Menu transitions run only after a user action, never on page load or breakpoint changes. With reduced motion, the state changes instantly. There is no overlay, drawer or scroll lock.
+
+**Accessibility**
+
+- A disclosure, not an ARIA menu: a `button` with `aria-expanded` and `aria-controls`, followed by the `nav` list.
+- Focus stays on the toggle when opening; Tab then moves to the first link. Focus is not trapped.
+- Closed links are `inert` and hidden, so they cannot be focused or read by assistive technology.
+- Escape closes the menu and returns focus to the toggle. Selecting a link or clicking outside also closes it.
+- Crossing the breakpoint closes the menu. Focus that would be hidden moves to the toggle.
+
+**Progressive enhancement**
+
+- Without JavaScript the links are always visible and there is no toggle. Desktop navigation needs no JavaScript.
+- The toggle appears, and the links collapse, only after the module initialises.
+- A small inline script in `head.njk` hides the mobile links while the module loads, to avoid a flash. They reappear if it does not initialise by `DOMContentLoaded`, or after 4 seconds if the request stalls.
+
 ## 12. Responsive implementation guidance
 
 **Responsive component layouts are provisional until designed and tested.**
 
-The existing proposals use approximate breakpoints of 56rem and 40rem. Treat them as guidance, not fixed requirements, and settle behaviour when each component is built. Prefer fluid values and container queries where they serve better.
+The existing proposals use approximate breakpoints of 56rem and 40rem. Treat them as guidance, not fixed requirements, and settle behaviour when each component is built. Prefer fluid values and container queries where they serve better. The [header and navigation](#header-and-navigation) are settled at 48rem.
 
 ## 13. Accessibility requirements
 
@@ -268,7 +323,7 @@ The palette is unchanged. Consequently:
 - **Heading hierarchy on narrower screens:** H3 is fixed at 32px, while H2 falls below that under about 915px wide, to 30px. H3 and project titles can therefore appear larger than H2.
 - Text colour for eyebrows, metadata, dates and tags (they currently inherit).
 - Line heights marked blank in [Additional typography](#additional-typography).
-- Responsive component layouts and breakpoints.
+- Responsive component layouts and breakpoints, other than the header and navigation.
 - Theme switcher interface.
 - The Tools page and navigation item (see [SITEMAP.md](./SITEMAP.md)).
 - Reconciliation with the earlier design documents noted at the top.
@@ -281,3 +336,5 @@ The palette is unchanged. Consequently:
 - Implemented the foundations in CSS: self-hosted fonts, design tokens, Indigo & Violet light and dark themes, global typography, typography classes, and container and section primitives.
 - Replaced the provisional browser-default tokens.
 - Added tokens for values the brief specified without one: `--text-quote-author`, `--line-height-h4` and `--line-height-minor-heading`.
+- Implemented [header and navigation](#header-and-navigation): desktop link row and a mobile inline disclosure at 48rem, with hover and current-page underlines.
+- Added `--text-wordmark-compact`, `--touch-target`, `--nav-transition-open` and `--nav-transition-close`.

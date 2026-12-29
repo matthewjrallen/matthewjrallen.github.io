@@ -1,4 +1,259 @@
-/* Provisional current-page cue until the navigation component is designed. */
-.site-navigation [aria-current] {
-  font-weight: var(--weight-bold);
+/* Mobile first. The desktop breakpoint is also in assets/js/modules/navigation.js. */
+.site-navigation-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-block-size: var(--touch-target);
+	min-inline-size: var(--touch-target);
+	margin-inline: auto calc(-1 * var(--space-2));
+	padding: 0 var(--space-2);
+	border: 0;
+	border-radius: var(--radius-button);
+	background: transparent;
+	color: var(--color-ink);
+	font-family: var(--font-heading);
+	font-size: var(--text-button);
+	font-weight: var(--weight-medium);
+	line-height: var(--line-height-button);
+	cursor: pointer;
+
+	&[hidden] {
+		display: none;
+	}
+
+	&:active {
+		background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+	}
+
+	@media (hover: hover) {
+		&:hover {
+			color: var(--color-accent);
+		}
+	}
+}
+
+/* Both labels share one cell, so the button keeps the width of the longer one. */
+.site-navigation-toggle__label {
+	display: grid;
+	justify-items: end;
+
+	> span {
+		grid-area: 1 / 1;
+	}
+}
+
+.site-navigation-toggle__close,
+.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__open {
+	visibility: hidden;
+}
+
+.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__close {
+	visibility: visible;
+}
+
+/* Borders rather than backgrounds, so the lines survive forced colours. */
+.site-navigation-toggle__icon {
+	display: grid;
+	align-items: center;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+
+	&::before,
+	&::after {
+		content: "";
+		grid-area: 1 / 1;
+		border-block-start: 2px solid;
+	}
+
+	&::before {
+		translate: 0 -0.1875rem;
+	}
+
+	&::after {
+		translate: 0 0.1875rem;
+	}
+}
+
+.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__icon {
+	&::before {
+		translate: 0;
+		rotate: 45deg;
+	}
+
+	&::after {
+		translate: 0;
+		rotate: -45deg;
+	}
+}
+
+.site-navigation {
+	flex-basis: 100%;
+
+	/* Inline padding leaves room for each link's focus ring outside the text gutter. */
+	ul {
+		margin-block: 0;
+		margin-inline: calc(-1 * var(--space-3));
+		padding-block: 0;
+		padding-inline: var(--space-3);
+		list-style-type: none;
+	}
+
+	li {
+		border-block-start: 1px solid var(--color-line);
+	}
+
+	a {
+		display: block;
+		margin-inline: calc(-1 * var(--space-3));
+		padding: var(--space-3);
+		border-radius: var(--radius-button);
+		color: var(--color-muted);
+		text-decoration-line: none;
+		text-underline-offset: 0.375em;
+
+		&:visited {
+			color: var(--color-muted);
+		}
+
+		&:active {
+			background-color: color-mix(
+				in srgb,
+				var(--color-accent) 10%,
+				transparent
+			);
+			color: var(--color-accent);
+		}
+
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				color: var(--color-accent);
+			}
+		}
+
+		/* The underline means the current page is not shown by colour alone. */
+		&[aria-current] {
+			color: var(--color-accent);
+		}
+	}
+}
+
+/* Enhanced mobile disclosure: applies only once the toggle has been revealed. */
+@media (width < 48rem) {
+	/* Zero height rather than display: none, so the header keeps its enhanced spacing. */
+	.is-navigation-pending .site-navigation {
+		block-size: 0;
+		overflow: hidden;
+		visibility: hidden;
+	}
+
+	.site-navigation-toggle:not([hidden]) + .site-navigation {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		visibility: hidden;
+
+		> ul {
+			min-block-size: 0;
+			overflow: hidden;
+		}
+	}
+
+	.site-navigation-toggle[aria-expanded="true"] + .site-navigation {
+		grid-template-rows: 1fr;
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+/* iOS Safari only sends clicks from non-interactive areas when they look clickable. */
+@media (width < 48rem) and (hover: none) {
+	body:has(.site-navigation-toggle[aria-expanded="true"]) {
+		cursor: pointer;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.site-navigation a,
+	.site-navigation-toggle {
+		transition:
+			color var(--nav-transition-close),
+			background-color var(--nav-transition-close);
+	}
+
+	.site-navigation-toggle__icon::before,
+	.site-navigation-toggle__icon::after {
+		transition:
+			translate var(--nav-transition-close),
+			rotate var(--nav-transition-close);
+	}
+
+	.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__icon {
+		&::before,
+		&::after {
+			transition:
+				translate var(--nav-transition-open),
+				rotate var(--nav-transition-open);
+		}
+	}
+
+	/* Visibility flips at the end of closing, keeping the links painted until then. */
+	.site-navigation-toggle + .site-navigation.is-animated {
+		transition:
+			grid-template-rows var(--nav-transition-close),
+			opacity var(--nav-transition-close),
+			visibility var(--nav-transition-close);
+	}
+
+	.site-navigation-toggle[aria-expanded="true"] + .site-navigation.is-animated {
+		transition:
+			grid-template-rows var(--nav-transition-open),
+			opacity var(--nav-transition-open),
+			visibility var(--nav-transition-open);
+	}
+}
+
+@media (width >= 48rem) {
+	.site-navigation-toggle {
+		display: none;
+	}
+
+	.site-navigation {
+		flex-basis: auto;
+
+		/* Restores the browser's list spacing, which sets the desktop header height. */
+		ul {
+			margin: revert;
+			padding: revert;
+		}
+
+		li {
+			display: inline-block;
+			margin-inline-end: var(--space-4);
+			border-block-start: 0;
+
+			&:last-child {
+				margin-inline-end: 0;
+			}
+		}
+
+		a {
+			display: inline;
+			margin-inline: 0;
+			padding: 0;
+			border-radius: 0;
+
+			&:active {
+				background-color: transparent;
+			}
+
+			&:focus-visible {
+				outline-offset: 2px;
+			}
+		}
+	}
 }

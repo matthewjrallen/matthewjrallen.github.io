@@ -1,4 +1,12 @@
-<nav class="site-navigation" aria-label="Main">
+{# Stays hidden until assets/js/modules/navigation.js initialises. #}
+<button class="site-navigation-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>
+  <span class="site-navigation-toggle__label">
+    <span class="site-navigation-toggle__open">Menu</span>
+    <span class="site-navigation-toggle__close">Close</span>
+  </span>
+  <span class="site-navigation-toggle__icon" aria-hidden="true"></span>
+</button>
+<nav class="site-navigation" id="site-navigation" aria-label="Main">
   <ul>
     {% for item in navigation | publishedNavigation(collections.all) %}
     <li>
