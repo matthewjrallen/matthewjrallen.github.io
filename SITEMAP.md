@@ -93,7 +93,7 @@ Design reusable templates rather than a new layout for every item.
 | Standard content | Privacy and future text-led pages | To design |
 | Error | 404 | To design |
 
-Create mobile variants and test the shared header/footer and reusable components across page types. Follow the current design system rather than introducing new typography, palette or spacing decisions.
+Create mobile variants and test the shared header/footer and reusable components across page types. Implement responsive styles desktop first (see [AGENTS.md](./AGENTS.md)). Follow the current design system rather than introducing new typography, palette or spacing decisions.
 
 ## 6. Launch scope and future growth
 

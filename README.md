@@ -138,6 +138,8 @@ No favicons or sharing image are included yet. Once approved, add the files and 
 
 `assets/css/main.css` sets the layer order (`reset, tokens, base, layout, components, utilities`) and imports each stylesheet into its layer. Add new files under `layouts/` or `components/` and import them there. Design tokens live in `tokens.css`; colours and light/dark appearance live in `themes.css`; `@font-face` declarations live in `fonts.css`. Appearance follows the system unless `<html>` has `data-theme="light"` or `data-theme="dark"`.
 
+Styles are written desktop first: base rules target wide screens, and `@media (width < …)` queries adapt them for narrower ones.
+
 ## JavaScript and jQuery
 
 `assets/js/main.js` initialises feature modules from `assets/js/modules/`. Each module imports jQuery itself (`import $ from "jquery";`), and esbuild bundles a single copy. jQuery is not exposed globally. Content and navigation must work without JavaScript.

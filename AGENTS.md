@@ -45,6 +45,7 @@ Do not add Sass, Gulp, Webpack, Vite, Tailwind, Bootstrap, React or other unnece
 - Prefer modern native features: nesting, Grid, Flexbox, logical properties, container queries, `clamp()`, `min()`/`max()`, `color-mix()`, `prefers-color-scheme`, `prefers-reduced-motion`, `:focus-visible`.
 - Keep specificity and nesting shallow. Add utilities only when genuinely useful.
 - Support light and dark appearance.
+- **Write desktop first.** Base styles target wide screens; adapt them for narrower ones with `@media (width < …)`. Do not use `min-width` or `width >= …` queries, including in JavaScript `matchMedia`.
 
 ## JavaScript
 

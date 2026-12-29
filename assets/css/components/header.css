@@ -15,16 +15,17 @@
 	/* Matches the toggle's height, so the header does not shift when it appears. */
 	min-block-size: var(--touch-target);
 	font-family: var(--font-heading);
-	font-size: var(--text-wordmark-compact);
+	font-size: var(--text-wordmark);
 	font-weight: var(--weight-bold);
+	white-space: nowrap;
 
-	@media (width >= 22.5rem) {
-		font-size: var(--text-wordmark);
+	/* The name may wrap on narrow screens, so enlarged text cannot overflow. */
+	@media (width < 48rem) {
+		white-space: normal;
 	}
 
-	/* Below the desktop breakpoint the name may wrap, so enlarged text cannot overflow. */
-	@media (width >= 48rem) {
-		white-space: nowrap;
+	@media (width < 22.5rem) {
+		font-size: var(--text-wordmark-compact);
 	}
 
 	&:link,

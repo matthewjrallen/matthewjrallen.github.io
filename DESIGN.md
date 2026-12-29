@@ -283,6 +283,8 @@ Menu transitions run only after a user action, never on page load or breakpoint 
 
 ## 12. Responsive implementation guidance
 
+**Write desktop first.** Base styles target wide screens; adapt them for narrower ones with `@media (width < …)`. Do not use `min-width` or `width >= …` queries, including in JavaScript `matchMedia`. Feature queries such as `prefers-reduced-motion` and `hover` are unaffected.
+
 **Responsive component layouts are provisional until designed and tested.**
 
 The existing proposals use approximate breakpoints of 56rem and 40rem. Treat them as guidance, not fixed requirements, and settle behaviour when each component is built. Prefer fluid values and container queries where they serve better. The [header and navigation](#header-and-navigation) are settled at 48rem.
@@ -338,4 +340,5 @@ The palette is unchanged. Consequently:
 - Added tokens for values the brief specified without one: `--text-quote-author`, `--line-height-h4` and `--line-height-minor-heading`.
 - Implemented [header and navigation](#header-and-navigation): desktop link row and a mobile inline disclosure at 48rem.
 - Removed decorative navigation styling: underlines, dividers, pressed tints, toggle typography and hover, and colour transitions.
+- Adopted [desktop-first](#12-responsive-implementation-guidance) responsive styles and rewrote the header and navigation to match.
 - Added `--text-wordmark-compact`, `--touch-target`, `--nav-transition-open` and `--nav-transition-close`.

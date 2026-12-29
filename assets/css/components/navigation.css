@@ -1,100 +1,24 @@
-/* Mobile first. The desktop breakpoint is also in assets/js/modules/navigation.js. */
-.site-navigation-toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-2);
-	min-block-size: var(--touch-target);
-	min-inline-size: var(--touch-target);
-	margin-inline-start: auto;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: inherit;
-
-	&[hidden] {
-		display: none;
-	}
-}
-
-/* Both labels share one cell, so the button keeps the width of the longer one. */
-.site-navigation-toggle__label {
-	display: grid;
-	justify-items: end;
-
-	> span {
-		grid-area: 1 / 1;
-	}
-}
-
-.site-navigation-toggle__close,
-.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__open {
-	visibility: hidden;
-}
-
-.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__close {
-	visibility: visible;
-}
-
-/* Borders rather than backgrounds, so the lines survive forced colours. */
-.site-navigation-toggle__icon {
-	display: grid;
-	align-items: center;
-	inline-size: 1.25rem;
-	block-size: 1.25rem;
-
-	&::before,
-	&::after {
-		content: "";
-		grid-area: 1 / 1;
-		border-block-start: 2px solid;
-	}
-
-	&::before {
-		translate: 0 -0.1875rem;
-	}
-
-	&::after {
-		translate: 0 0.1875rem;
-	}
-}
-
-.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__icon {
-	&::before {
-		translate: 0;
-		rotate: 45deg;
-	}
-
-	&::after {
-		translate: 0;
-		rotate: -45deg;
-	}
-}
-
+/* Desktop first. The mobile breakpoint is also in assets/js/modules/navigation.js. */
 .site-navigation {
-	flex-basis: 100%;
-
-	/* Inline padding leaves room for each link's focus ring outside the text gutter. */
 	ul {
-		margin-block: 0;
-		margin-inline: calc(-1 * var(--space-3));
-		padding-block: 0;
-		padding-inline: var(--space-3);
 		list-style-type: none;
 	}
 
+	li {
+		display: inline-block;
+		margin-inline-end: var(--space-4);
+
+		&:last-child {
+			margin-inline-end: 0;
+		}
+	}
+
 	a {
-		display: block;
-		margin-inline: calc(-1 * var(--space-3));
-		padding: var(--space-3);
 		color: var(--color-muted);
 		text-decoration-line: none;
 
 		&:visited {
 			color: var(--color-muted);
-		}
-
-		&:focus-visible {
-			outline-offset: -2px;
 		}
 
 		@media (hover: hover) {
@@ -109,12 +33,114 @@
 	}
 }
 
-/* Enhanced mobile disclosure: applies only once the toggle has been revealed. */
+.site-navigation-toggle {
+	display: none;
+}
+
 @media (width < 48rem) {
+	.site-navigation-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-block-size: var(--touch-target);
+		min-inline-size: var(--touch-target);
+		margin-inline-start: auto;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	/* Both labels share one cell, so the button keeps the width of the longer one. */
+	.site-navigation-toggle__label {
+		display: grid;
+		justify-items: end;
+
+		> span {
+			grid-area: 1 / 1;
+		}
+	}
+
+	.site-navigation-toggle__close,
+	.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__open {
+		visibility: hidden;
+	}
+
+	.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__close {
+		visibility: visible;
+	}
+
+	/* Borders rather than backgrounds, so the lines survive forced colours. */
+	.site-navigation-toggle__icon {
+		display: grid;
+		align-items: center;
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+
+		&::before,
+		&::after {
+			content: "";
+			grid-area: 1 / 1;
+			border-block-start: 2px solid;
+		}
+
+		&::before {
+			translate: 0 -0.1875rem;
+		}
+
+		&::after {
+			translate: 0 0.1875rem;
+		}
+	}
+
+	.site-navigation-toggle[aria-expanded="true"] .site-navigation-toggle__icon {
+		&::before {
+			translate: 0;
+			rotate: 45deg;
+		}
+
+		&::after {
+			translate: 0;
+			rotate: -45deg;
+		}
+	}
+
+	.site-navigation {
+		flex-basis: 100%;
+
+		/* Inline padding leaves room for each link's focus ring outside the text gutter. */
+		ul {
+			margin-block: 0;
+			margin-inline: calc(-1 * var(--space-3));
+			padding-block: 0;
+			padding-inline: var(--space-3);
+		}
+
+		li {
+			display: list-item;
+			margin-inline-end: 0;
+		}
+
+		a {
+			display: block;
+			margin-inline: calc(-1 * var(--space-3));
+			padding: var(--space-3);
+
+			&:focus-visible {
+				outline-offset: -2px;
+			}
+		}
+	}
+
 	.is-navigation-pending .site-navigation {
 		display: none;
 	}
 
+	/* Enhanced disclosure: applies only once the toggle has been revealed. */
 	.site-navigation-toggle:not([hidden]) + .site-navigation {
 		display: grid;
 		grid-template-rows: 0fr;
@@ -171,40 +197,5 @@
 			grid-template-rows var(--nav-transition-open),
 			opacity var(--nav-transition-open),
 			visibility var(--nav-transition-open);
-	}
-}
-
-@media (width >= 48rem) {
-	.site-navigation-toggle {
-		display: none;
-	}
-
-	.site-navigation {
-		flex-basis: auto;
-
-		/* Restores the browser's list spacing, which sets the desktop header height. */
-		ul {
-			margin: revert;
-			padding: revert;
-		}
-
-		li {
-			display: inline-block;
-			margin-inline-end: var(--space-4);
-
-			&:last-child {
-				margin-inline-end: 0;
-			}
-		}
-
-		a {
-			display: inline;
-			margin-inline: 0;
-			padding: 0;
-
-			&:focus-visible {
-				outline-offset: 2px;
-			}
-		}
 	}
 }
