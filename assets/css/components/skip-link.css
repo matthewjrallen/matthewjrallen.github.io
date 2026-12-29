@@ -1,4 +1,4 @@
 .skip-link:focus {
   display: inline-block;
-  margin: var(--space-s);
+  margin: var(--space-2);
 }

@@ -1,4 +1,4 @@
-/* Provisional current-page cue, pending DESIGN.md. */
+/* Provisional current-page cue until the navigation component is designed. */
 .site-navigation [aria-current] {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--weight-bold);
 }

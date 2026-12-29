@@ -1,7 +1,15 @@
+.container,
 .site-header,
 .site-main,
 .site-footer {
-  max-inline-size: var(--container-width);
+  width: min(
+    var(--container-max),
+    calc(100% - 2 * var(--container-gutter))
+  );
   margin-inline: auto;
-  padding-inline: var(--space-s);
+}
+
+/* Spaces adjacent sections without adding outer margins. */
+.section + .section {
+  margin-block-start: var(--space-section);
 }

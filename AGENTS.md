@@ -20,10 +20,9 @@ Do **not** commit, push, merge, deploy or change GitHub repository settings with
 
 ## Design
 
-- `DESIGN.md` (with its latest continuation) is the authoritative reference for all visual decisions: typography, colour, spacing and component styling.
-- Update its change log whenever an approved design change is implemented.
+- [DESIGN.md](./DESIGN.md) (with its latest continuation) is the authoritative reference for all visual decisions: typography, colour, spacing and component styling. Consult it before making any visual change.
+- When a design change is approved, update both `DESIGN.md` (including its change log) and the CSS.
 - Do not introduce new visual design decisions, palettes, type systems or identity without approval.
-- While `DESIGN.md` is absent from the repository, do technical work only. Token values in `assets/css/` are provisional and mirror browser defaults.
 - Use only approved fonts and artwork. Never invent or download substitute brand assets.
 
 ## Stack

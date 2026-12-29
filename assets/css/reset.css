@@ -9,8 +9,13 @@ body {
 }
 
 img,
+svg,
 video {
   max-inline-size: 100%;
+}
+
+img,
+video {
   block-size: auto;
 }
 

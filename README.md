@@ -1,6 +1,6 @@
 # matthewallen.me
 
-Matthew Allen's personal website. This is the technical foundation: final content and visual design are still to come.
+Matthew Allen's personal website. The technical and design-system foundations are in place: final content and page designs are still to come.
 
 ## Technology
 
@@ -130,13 +130,13 @@ Set a `date`, as it controls the order of the listing. `featured` is available t
 
 ## Static assets
 
-Files in `src/assets/images/`, `fonts/` and `icons/` are copied to `/assets/…`. Refer to them with root-relative URLs, such as `url("/assets/fonts/name.woff2")`. Self-host fonts as WOFF2.
+Files in `src/assets/images/`, `fonts/` and `icons/` are copied to `/assets/…`. Refer to them with root-relative URLs, such as `url("/assets/fonts/manrope/Manrope-Variable.woff2")`. Self-host fonts as WOFF2, with their licence files.
 
 No favicons or sharing image are included yet. Once approved, add the files and list them in `icons` and `socialImage` in `src/_data/site.js`.
 
 ## CSS
 
-`assets/css/main.css` sets the layer order (`reset, tokens, base, layout, components, utilities`) and imports each stylesheet into its layer. Add new files under `layouts/` or `components/` and import them there. Design tokens live in `tokens.css`; colours and light/dark appearance live in `themes.css`.
+`assets/css/main.css` sets the layer order (`reset, tokens, base, layout, components, utilities`) and imports each stylesheet into its layer. Add new files under `layouts/` or `components/` and import them there. Design tokens live in `tokens.css`; colours and light/dark appearance live in `themes.css`; `@font-face` declarations live in `fonts.css`. Appearance follows the system unless `<html>` has `data-theme="light"` or `data-theme="dark"`.
 
 ## JavaScript and jQuery
 
@@ -144,6 +144,6 @@ No favicons or sharing image are included yet. Once approved, add the files and 
 
 ## Design system documentation
 
-- `DESIGN.md`: authoritative visual reference and change log. **Not yet in the repository**, so current styles are minimal placeholders that follow browser defaults and system colours.
+- [DESIGN.md](./DESIGN.md): authoritative visual reference and change log.
 - [SITEMAP.md](./SITEMAP.md): information architecture.
 - [AGENTS.md](./AGENTS.md): persistent project instructions.

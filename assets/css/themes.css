@@ -1,13 +1,79 @@
 /*
-  System colours follow the visitor's light or dark preference automatically.
-  Approved dark values belong in a `prefers-color-scheme: dark` query here.
+  Indigo & Violet working palette.
+  No data-theme attribute follows the system; data-theme="light" or "dark" overrides it.
+  The two dark blocks must stay identical.
 */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --color-background: Canvas;
-  --color-text: CanvasText;
-  --color-link: LinkText;
-  --color-link-visited: VisitedText;
-  --color-focus: currentcolor;
+  --color-bg: #F7F6FC;
+  --color-surface: #FFFFFF;
+  --color-hero: #E9E5FA;
+  --color-ink: #211D35;
+  --color-muted: #615B73;
+  --color-accent: #5142A9;
+  --color-soft: #CCC0F6;
+  --color-line: #DCD7E9;
+  --color-on-accent: #FFFFFF;
+  --color-panel: #F0EDF8;
+
+  --color-focus: var(--color-accent);
+  --color-link: var(--color-accent);
+  --color-link-visited: var(--color-accent);
+
+  --shadow-card:
+    0 2px 4px rgb(33 29 53 / 3%),
+    0 8px 24px rgb(33 29 53 / 5%);
+
+  --shadow-card-hover:
+    0 4px 8px rgb(33 29 53 / 5%),
+    0 16px 32px rgb(33 29 53 / 10%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-bg: #15131D;
+    --color-surface: #201D2B;
+    --color-hero: #29223D;
+    --color-ink: #F6F2FF;
+    --color-muted: #C0B8D1;
+    --color-accent: #B7A5FF;
+    --color-soft: #7861C2;
+    --color-line: #393348;
+    --color-on-accent: #201637;
+    --color-panel: #252131;
+
+    --shadow-card:
+      0 2px 4px rgb(0 0 0 / 10%),
+      0 8px 24px rgb(0 0 0 / 16%);
+
+    --shadow-card-hover:
+      0 4px 8px rgb(0 0 0 / 15%),
+      0 16px 32px rgb(0 0 0 / 26%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #15131D;
+  --color-surface: #201D2B;
+  --color-hero: #29223D;
+  --color-ink: #F6F2FF;
+  --color-muted: #C0B8D1;
+  --color-accent: #B7A5FF;
+  --color-soft: #7861C2;
+  --color-line: #393348;
+  --color-on-accent: #201637;
+  --color-panel: #252131;
+
+  --shadow-card:
+    0 2px 4px rgb(0 0 0 / 10%),
+    0 8px 24px rgb(0 0 0 / 16%);
+
+  --shadow-card-hover:
+    0 4px 8px rgb(0 0 0 / 15%),
+    0 16px 32px rgb(0 0 0 / 26%);
 }

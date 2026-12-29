@@ -1,34 +1,101 @@
 body {
-  background-color: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-regular);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
   line-height: var(--line-height-body);
   overflow-wrap: break-word;
 }
 
+/* Browser default margins are kept so Markdown content retains its flow. */
 h1,
 h2,
-h3 {
-  font-family: var(--font-family-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-heading);
+h3,
+h4,
+h5,
+h6,
+.display-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 h1 {
-  font-size: var(--font-size-heading-1);
+  font-size: var(--text-h1);
+  line-height: var(--line-height-heading);
 }
 
 h2 {
-  font-size: var(--font-size-heading-2);
+  font-size: var(--text-h2);
+  line-height: var(--line-height-heading);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--line-height-subheading);
+}
+
+h4,
+h5,
+h6 {
+  font-weight: var(--weight-semibold);
+}
+
+h4 {
+  font-size: var(--text-h4);
+  line-height: var(--line-height-h4);
+}
+
+h5 {
+  font-size: var(--text-h5);
+  line-height: var(--line-height-minor-heading);
+}
+
+h6 {
+  font-size: var(--text-h6);
+  line-height: var(--line-height-minor-heading);
+}
+
+.display-heading {
+  font-size: var(--text-display);
+  line-height: var(--line-height-display);
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: var(--line-height-lead);
+}
+
+.eyebrow,
+.metadata,
+.project-tag,
+.project-date {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-small);
+}
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+
+.metadata,
+.project-date {
+  font-size: var(--text-meta);
+}
+
+.project-tag {
+  font-size: var(--text-tag);
 }
 
 code,
 kbd,
 pre,
 samp {
-  font-family: var(--font-family-code);
+  font-family: var(--font-mono);
 }
 
 a {

@@ -3,6 +3,7 @@
 @import "./reset.css" layer(reset);
 @import "./tokens.css" layer(tokens);
 @import "./themes.css" layer(tokens);
+@import "./fonts.css" layer(base);
 @import "./typography.css" layer(base);
 @import "./layouts/site.css" layer(layout);
 @import "./components/skip-link.css" layer(components);
