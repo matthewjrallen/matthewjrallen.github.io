@@ -1,0 +1,17 @@
+---
+layout: layouts/page.njk
+title: Projects
+description: Client and professional website work by Matthew Allen.
+permalink: /projects/
+placeholder: true
+eleventyImport:
+  collections: [projects]
+---
+{% for project in collections.projects %}
+<article>
+  <h2><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
+  {% if project.data.description %}
+  <p>{{ project.data.description }}</p>
+  {% endif %}
+</article>
+{% endfor %}

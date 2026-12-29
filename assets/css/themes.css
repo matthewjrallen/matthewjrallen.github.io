@@ -1,0 +1,13 @@
+/*
+  System colours follow the visitor's light or dark preference automatically.
+  Approved dark values belong in a `prefers-color-scheme: dark` query here.
+*/
+:root {
+  color-scheme: light dark;
+
+  --color-background: Canvas;
+  --color-text: CanvasText;
+  --color-link: LinkText;
+  --color-link-visited: VisitedText;
+  --color-focus: currentcolor;
+}

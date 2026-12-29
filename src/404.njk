@@ -1,0 +1,16 @@
+---
+layout: layouts/page.njk
+title: Page not found
+permalink: /404.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<p>The page you were looking for could not be found.</p>
+<ul>
+  <li><a href="/">Home</a></li>
+  {% for item in navigation | publishedNavigation(collections.all) %}
+  {% if item.url == "/projects/" %}
+  <li><a href="{{ item.url }}">{{ item.text }}</a></li>
+  {% endif %}
+  {% endfor %}
+</ul>

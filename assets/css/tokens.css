@@ -1,0 +1,24 @@
+/* Provisional: these mirror browser defaults until DESIGN.md defines real values. */
+:root {
+  --font-family-body: serif;
+  --font-family-heading: var(--font-family-body);
+  --font-family-code: monospace;
+
+  --font-size-body: 1rem;
+  --font-size-heading-1: 2em;
+  --font-size-heading-2: 1.5em;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  --line-height-body: normal;
+  --line-height-heading: normal;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+
+  --container-width: none;
+  --radius: 0;
+  --shadow: none;
+  --transition: 0s;
+}

@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <p>&copy; {{ site.year }} {{ site.name }}</p>
+  <ul>
+    {% for link in site.social %}
+    <li><a href="{{ link.url }}" rel="me">{{ link.text }}</a></li>
+    {% endfor %}
+  </ul>
+</footer>

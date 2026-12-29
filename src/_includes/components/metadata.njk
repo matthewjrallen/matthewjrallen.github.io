@@ -1,0 +1,30 @@
+{% set pageTitle = title + " — " + site.name if title and title != site.name else site.name %}
+{% set shareImage = socialImage or featuredImage or site.socialImage %}
+<title>{{ pageTitle }}</title>
+{% if description %}
+<meta name="description" content="{{ description }}">
+{% endif %}
+{% if placeholder or draft or noindex %}
+<meta name="robots" content="noindex">
+{% endif %}
+{% if not noindex %}
+<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+<meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:title" content="{{ title or site.name }}">
+{% if description %}
+<meta property="og:description" content="{{ description }}">
+{% endif %}
+{% if ogType == "article" %}
+<meta property="article:published_time" content="{{ page.date | isoDate }}">
+{% endif %}
+{% if shareImage %}
+<meta property="og:image" content="{{ shareImage.src | absoluteUrl(site.url) }}">
+{% if shareImage.alt %}
+<meta property="og:image:alt" content="{{ shareImage.alt }}">
+{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}

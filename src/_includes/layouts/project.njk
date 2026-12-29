@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+---
+<article>
+  <header>
+    <h1>{{ title }}</h1>
+    {% if description %}
+    <p>{{ description }}</p>
+    {% endif %}
+    {% if client or date or technologies.length %}
+    <dl>
+      {% if client %}
+      <dt>Client</dt>
+      <dd>{{ client }}</dd>
+      {% endif %}
+      {% if date %}
+      <dt>Date</dt>
+      <dd><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></dd>
+      {% endif %}
+      {% if technologies.length %}
+      <dt>Technologies</dt>
+      {% for technology in technologies %}
+      <dd>{{ technology }}</dd>
+      {% endfor %}
+      {% endif %}
+    </dl>
+    {% endif %}
+    {% if externalUrl %}
+    <p><a href="{{ externalUrl }}">Visit the website</a></p>
+    {% endif %}
+  </header>
+
+  {% if featuredImage %}
+  <img src="{{ featuredImage.src }}" alt="{{ featuredImage.alt }}"
+    {%- if featuredImage.width %} width="{{ featuredImage.width }}"{% endif %}
+    {%- if featuredImage.height %} height="{{ featuredImage.height }}"{% endif %}>
+  {% endif %}
+
+  {{ content | safe }}
+</article>
+<p><a href="/projects/">Back to projects</a></p>

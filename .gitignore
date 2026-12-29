@@ -1,3 +1,16 @@
 dist
 node_modules
 .DS_Store
+
+# Generated output and caches
+_site/
+.cache/
+
+# Temporary files
+*.log
+*.tmp
+
+# Local environment files
+.env
+.env.*
+!.env.example

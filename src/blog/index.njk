@@ -1,0 +1,24 @@
+---
+layout: layouts/page.njk
+title: Blog
+description: Writing and commentary on links by Matthew Allen.
+permalink: /blog/
+placeholder: true
+eleventyImport:
+  collections: [posts]
+---
+{% for post in collections.posts %}
+{% set isLink = post.data.type == "link" and post.data.externalUrl %}
+<article>
+  <h2><a href="{{ post.data.externalUrl if isLink else post.url }}">{{ post.data.title }}</a></h2>
+  <p>
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+    {% if isLink %}
+    <a href="{{ post.url }}">Permalink<span class="visually-hidden"> to {{ post.data.title }}</span></a>
+    {% endif %}
+  </p>
+  {% if post.data.description %}
+  <p>{{ post.data.description }}</p>
+  {% endif %}
+</article>
+{% endfor %}

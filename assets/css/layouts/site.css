@@ -1,0 +1,7 @@
+.site-header,
+.site-main,
+.site-footer {
+  max-inline-size: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-s);
+}

@@ -1,0 +1,4 @@
+/* Provisional current-page cue, pending DESIGN.md. */
+.site-navigation [aria-current] {
+  font-weight: var(--font-weight-bold);
+}
