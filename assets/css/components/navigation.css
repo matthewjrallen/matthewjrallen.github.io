@@ -2,34 +2,17 @@
 .site-navigation-toggle {
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
 	gap: var(--space-2);
 	min-block-size: var(--touch-target);
 	min-inline-size: var(--touch-target);
-	margin-inline: auto calc(-1 * var(--space-2));
-	padding: 0 var(--space-2);
+	margin-inline-start: auto;
+	padding: 0;
 	border: 0;
-	border-radius: var(--radius-button);
 	background: transparent;
-	color: var(--color-ink);
-	font-family: var(--font-heading);
-	font-size: var(--text-button);
-	font-weight: var(--weight-medium);
-	line-height: var(--line-height-button);
-	cursor: pointer;
+	color: inherit;
 
 	&[hidden] {
 		display: none;
-	}
-
-	&:active {
-		background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
-	}
-
-	@media (hover: hover) {
-		&:hover {
-			color: var(--color-accent);
-		}
 	}
 }
 
@@ -99,30 +82,15 @@
 		list-style-type: none;
 	}
 
-	li {
-		border-block-start: 1px solid var(--color-line);
-	}
-
 	a {
 		display: block;
 		margin-inline: calc(-1 * var(--space-3));
 		padding: var(--space-3);
-		border-radius: var(--radius-button);
 		color: var(--color-muted);
 		text-decoration-line: none;
-		text-underline-offset: 0.375em;
 
 		&:visited {
 			color: var(--color-muted);
-		}
-
-		&:active {
-			background-color: color-mix(
-				in srgb,
-				var(--color-accent) 10%,
-				transparent
-			);
-			color: var(--color-accent);
 		}
 
 		&:focus-visible {
@@ -135,7 +103,6 @@
 			}
 		}
 
-		/* The underline means the current page is not shown by colour alone. */
 		&[aria-current] {
 			color: var(--color-accent);
 		}
@@ -144,11 +111,8 @@
 
 /* Enhanced mobile disclosure: applies only once the toggle has been revealed. */
 @media (width < 48rem) {
-	/* Zero height rather than display: none, so the header keeps its enhanced spacing. */
 	.is-navigation-pending .site-navigation {
-		block-size: 0;
-		overflow: hidden;
-		visibility: hidden;
+		display: none;
 	}
 
 	.site-navigation-toggle:not([hidden]) + .site-navigation {
@@ -178,13 +142,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.site-navigation a,
-	.site-navigation-toggle {
-		transition:
-			color var(--nav-transition-close),
-			background-color var(--nav-transition-close);
-	}
-
 	.site-navigation-toggle__icon::before,
 	.site-navigation-toggle__icon::after {
 		transition:
@@ -234,7 +191,6 @@
 		li {
 			display: inline-block;
 			margin-inline-end: var(--space-4);
-			border-block-start: 0;
 
 			&:last-child {
 				margin-inline-end: 0;
@@ -245,11 +201,6 @@
 			display: inline;
 			margin-inline: 0;
 			padding: 0;
-			border-radius: 0;
-
-			&:active {
-				background-color: transparent;
-			}
 
 			&:focus-visible {
 				outline-offset: 2px;

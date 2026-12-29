@@ -238,24 +238,23 @@ Implemented in `header.css`, `navigation.css` and `assets/js/modules/navigation.
 | | Below 48rem | 48rem and above |
 |---|---|---|
 | Layout | Logo left, toggle right; links in a vertical list below | Logo left, links in a row on the right |
-| Header block padding | `--space-4` above; `--space-4` row gap below the logo row | `--space-4` above and below |
+| Header block padding | `--space-4` above and below | `--space-4` above and below |
 | Wordmark | May wrap; `--text-wordmark-compact` below 22.5rem, so it fits beside the toggle at 320px | `--text-wordmark`, one line |
-| Link spacing | `--space-3` block padding (54px rows), 1px `--color-line` above each | `--space-4` between links |
+| Link spacing | `--space-3` block padding (54px rows) | `--space-4` between links |
 
 Links use the navigation typography (Atkinson Hyperlegible, 18px, 400, 1.65).
 
 | State | Appearance |
 |---|---|
 | Default | `--color-muted`, no underline |
-| Hover (hover-capable devices) | `--color-accent`, 1px underline |
-| Current page or section (`aria-current`) | `--color-accent`, 2px underline, so it does not rely on colour alone |
-| Pressed (mobile) | `--color-accent` on a 10% accent tint, `--radius-button` |
+| Hover (hover-capable devices) | `--color-accent` |
+| Current page or section (`aria-current`) | `--color-accent`; colour is the only visual cue |
 | Focus | 2px `--color-focus` outline; inset on mobile links |
 
-**Toggle:** a visible "Menu" label ("Close" when open) followed by a two-line icon that becomes an X. It has no resting background or border.
+**Toggle:** a visible "Menu" label ("Close" when open) followed by a two-line icon that becomes an X. It has no background or border.
 
-- Button label typography (Manrope, 18px, 500, 1.3) in `--color-ink`; accent on hover; a 10% accent tint while pressed.
-- At least `--touch-target` (44px) high and wide, with `--space-2` inline padding. The icon aligns with the content gutter.
+- Inherits the body typography and text colour.
+- At least `--touch-target` (44px) high and wide. The icon aligns with the content gutter.
 - Icon: 20px box, two 2px lines in `currentColor`, 6px between their centres.
 - Both labels occupy the same space, so changing them moves nothing.
 
@@ -319,6 +318,7 @@ The palette is unchanged. Consequently:
 ## 14. Outstanding design decisions
 
 - Final brand-colour approval.
+- A non-colour cue for the current navigation link (WCAG 1.4.1).
 - Approved logo SVG, favicons and social sharing image.
 - **Heading hierarchy on narrower screens:** H3 is fixed at 32px, while H2 falls below that under about 915px wide, to 30px. H3 and project titles can therefore appear larger than H2.
 - Text colour for eyebrows, metadata, dates and tags (they currently inherit).
@@ -336,5 +336,6 @@ The palette is unchanged. Consequently:
 - Implemented the foundations in CSS: self-hosted fonts, design tokens, Indigo & Violet light and dark themes, global typography, typography classes, and container and section primitives.
 - Replaced the provisional browser-default tokens.
 - Added tokens for values the brief specified without one: `--text-quote-author`, `--line-height-h4` and `--line-height-minor-heading`.
-- Implemented [header and navigation](#header-and-navigation): desktop link row and a mobile inline disclosure at 48rem, with hover and current-page underlines.
+- Implemented [header and navigation](#header-and-navigation): desktop link row and a mobile inline disclosure at 48rem.
+- Removed decorative navigation styling: underlines, dividers, pressed tints, toggle typography and hover, and colour transitions.
 - Added `--text-wordmark-compact`, `--touch-target`, `--nav-transition-open` and `--nav-transition-close`.
