@@ -8,7 +8,7 @@ export function initAnalyticsPreference() {
   if (!$control.length) return;
 
   const $status = $control.find(".analytics-preference__status");
-  const $button = $control.find(".analytics-preference__button");
+  const $button = $control.find(".button");
   let saved = true;
 
   const describe = ({ signal, blocked, optedOut }) => {

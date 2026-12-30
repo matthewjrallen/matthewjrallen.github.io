@@ -86,8 +86,8 @@ Display, H1 and H2 are fluid. The fluid minimum sizes and the H4–H6 specificat
 | Contact heading | Manrope | 40px (fluid) | 700 | | With components |
 | Testimonial quote | Manrope | 36px (fluid) | 500 | 1.3 | With components |
 | Testimonial author | Manrope | 20px | 700 | | With components |
-| Button label | Manrope | 18px | 500 | 1.3 | With components |
-| Contact button | Manrope | 19px | 500 | 1.3 | With components |
+| Button label | Manrope | 18px | 500 | 1.3 | `.button` |
+| Contact button | Manrope | 19px | 500 | 1.3 | `.button--contact` |
 | Eyebrow (uppercase, `0.08em`) | IBM Plex Mono | 14px | 400 | 1.5 | `.eyebrow` |
 | Metadata | IBM Plex Mono | 13px | 400 | 1.5 | `.metadata` |
 | Date | IBM Plex Mono | 13px | 400 | 1.5 | `.project-date` |
@@ -211,7 +211,7 @@ The mobile navigation has its own motion; see [Header and navigation](#header-an
 
 ## 11. Component design measurements
 
-For later implementation; apart from the [header and navigation](#header-and-navigation) and the [analytics preference button](#analytics-preference-button), none of these components is built yet.
+For later implementation; apart from the [header and navigation](#header-and-navigation) and [buttons](#buttons), none of these components is built yet.
 
 | Item | Measurement |
 |---|---|
@@ -281,15 +281,40 @@ Menu transitions run only after a user action, never on page load or breakpoint 
 - The toggle appears, and the links collapse, only after the module initialises.
 - A small inline script in `head.njk` hides the mobile links while the module loads, to avoid a flash. They reappear if it does not initialise by `DOMContentLoaded`, or after 4 seconds if the request stalls.
 
-### Analytics preference button
+### Buttons
 
-Implemented in `analytics-preference.css`, on the privacy page only.
+Implemented in `button.css`. Apply `.button`, then any modifiers. Works on links and `button` elements.
 
-- `--color-accent` background with `--color-on-accent` text.
-- Manrope 500, 18px, line height 1.3 (the button label style).
-- `--radius-button`, at least `--button-min-height` (52px) high, `--space-3` by `--space-6` padding.
-- Flat, with no hover movement. Focus uses the global outline.
-- A text status above it states whether analytics is on, so state never relies on colour.
+- At least 190px wide and 56px high.
+- Padding: `--space-3` block, `--space-5` at the start, `--space-4` at the end.
+- `--radius-button`, 1px border (transparent unless outlined, so forced-colours mode still shows an edge), flat.
+- Label and icon sit at opposite ends, at least `--space-4` apart.
+
+| Class | Background | Text |
+|---|---|---|
+| `.button` | `--color-accent` | `--color-on-accent` |
+| `.button--secondary` | `--color-surface` | `--color-ink` |
+| `.button--soft` | `--color-soft` | `--color-ink` |
+| `.button--outline` | Transparent, `--color-accent` border | `--color-accent` |
+
+`.button--soft` conflicts with the [contrast rules](#13-accessibility-requirements) in dark mode. Do not use it until that is resolved.
+
+| Modifier | Effect |
+|---|---|
+| `.button--contact` | At least 200px wide and `--button-min-height` (52px) high; contact button type size |
+| `.button--arrow-right` | 24px trailing arrow (`/assets/icons/arrow-right.svg`) in the text colour |
+| `.button--arrow-up-right` | The same arrow, rotated -45 degrees |
+
+| State | Appearance |
+|---|---|
+| Hover (hover-capable devices) | Background mixed with 10% of the text colour; outline buttons take a 10% accent tint |
+| Hover motion | Right arrow moves 4px right; up-right arrow moves 3px up and right |
+| Focus | Global outline |
+| Disabled | 50% opacity, no hover change |
+
+Transitions take 200ms ease-out. With reduced motion there is no movement or transition.
+
+The privacy page's analytics preference control uses `.button--arrow-right`. A text status above it states whether analytics is on, so state never relies on colour.
 
 The footer's "Privacy policy" link looks like the other footer links. On the privacy page it uses `--color-accent` (`aria-current="page"`).
 
@@ -333,6 +358,7 @@ The palette is unchanged. Consequently:
 
 - Final brand-colour approval.
 - A non-colour cue for the current navigation link (WCAG 1.4.1).
+- `.button--soft` text contrast in dark mode (4.45:1; 4.5:1 required).
 - Approved logo SVG, favicons and social sharing image.
 - **Heading hierarchy on narrower screens:** H3 is fixed at 32px, while H2 falls below that under about 915px wide, to 30px. H3 and project titles can therefore appear larger than H2.
 - Text colour for eyebrows, metadata, dates and tags (they currently inherit).
@@ -346,7 +372,8 @@ The palette is unchanged. Consequently:
 
 ### 30 December 2026
 
-- Added the privacy page's [analytics preference button](#analytics-preference-button) and the `--button-min-height` token.
+- Added the privacy page's analytics preference button and the `--button-min-height` token.
+- Added the shared [button component](#buttons) and arrow icon, replacing the analytics preference button's own style. That button is now 56px high and has an arrow.
 - Added the footer "Privacy policy" link and its current-page colour.
 
 ### 29 December 2026

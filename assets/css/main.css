@@ -7,9 +7,9 @@
 @import "./typography.css" layer(base);
 @import "./layouts/site.css" layer(layout);
 @import "./components/skip-link.css" layer(components);
+@import "./components/button.css" layer(components);
 @import "./components/logo.css" layer(components);
 @import "./components/header.css" layer(components);
 @import "./components/footer.css" layer(components);
 @import "./components/navigation.css" layer(components);
-@import "./components/analytics-preference.css" layer(components);
 @import "./utilities.css" layer(utilities);
