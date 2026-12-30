@@ -2,14 +2,16 @@
 .site-header,
 .site-main,
 .site-footer {
-  width: min(
-    var(--container-max),
-    calc(100% - 2 * var(--container-gutter))
-  );
-  margin-inline: auto;
+	width: min(var(--container-max), calc(100% - 2 * var(--container-gutter)));
+	margin-inline: auto;
+}
+
+.site-main {
+	padding-block-start: var(--space-nav-to-hero);
+	padding-block-end: var(--space-footer);
 }
 
 /* Spaces adjacent sections without adding outer margins. */
 .section + .section {
-  margin-block-start: var(--space-section);
+	margin-block-start: var(--space-section);
 }

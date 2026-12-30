@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="{{ site.language }}">
   <head>
-    {% include "components/head.njk" %}
+    {% include "partials/head.njk" %}
   </head>
   <body>
     <a class="skip-link visually-hidden" href="#main-content">Skip to content</a>
-    {% include "components/header.njk" %}
+    {% include "partials/header.njk" %}
     <main class="site-main" id="main-content" tabindex="-1">
       {{ content | safe }}
     </main>
-    {% include "components/footer.njk" %}
+    {% include "partials/footer.njk" %}
   </body>
 </html>

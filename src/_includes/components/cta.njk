@@ -1,0 +1,18 @@
+{% macro cta(
+  heading = "Let’s work together.",
+  description = "Get in touch to discuss your next project.",
+  buttonText = "Get in touch",
+  buttonUrl = "/contact/",
+  buttonIcon = "arrow-right"
+) %}
+  <section class="cta section">
+    <div class="cta__content">
+      <h2 class="cta__heading">{{ heading }}</h2>
+      <p class="cta__description">{{ description }}</p>
+    </div>
+
+    <a href="{{ buttonUrl }}" class="button button--contact button--{{ buttonIcon }}">
+      {{ buttonText }}
+    </a>
+  </section>
+{% endmacro %}
