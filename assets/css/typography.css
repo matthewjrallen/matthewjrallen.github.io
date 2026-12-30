@@ -12,6 +12,10 @@ p {
 	color: var(--color-muted);
 }
 
+ul {
+	color: var(--color-muted);
+}
+
 /* Browser default margins are kept so Markdown content retains its flow. */
 h1,
 h2,
