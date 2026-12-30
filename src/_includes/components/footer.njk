@@ -4,5 +4,6 @@
     {% for link in site.social %}
     <li><a href="{{ link.url }}" rel="me">{{ link.text }}</a></li>
     {% endfor %}
+    <li><a href="/privacy/"{% if page.url == "/privacy/" %} aria-current="page"{% endif %}>Privacy policy</a></li>
   </ul>
 </footer>

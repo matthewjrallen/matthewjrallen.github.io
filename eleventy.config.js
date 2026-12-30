@@ -26,6 +26,9 @@ export default function (eleventyConfig) {
       outdir: path.join(directories.output, "assets"),
       bundle: true,
       format: "esm",
+      // Dynamic imports become separate files, loaded on demand.
+      splitting: true,
+      chunkNames: "js/chunks/[name]-[hash]",
       target: browserTargets,
       minify: isProduction(),
       sourcemap: !isProduction(),

@@ -211,7 +211,7 @@ The mobile navigation has its own motion; see [Header and navigation](#header-an
 
 ## 11. Component design measurements
 
-For later implementation; apart from the [header and navigation](#header-and-navigation), none of these components is built yet.
+For later implementation; apart from the [header and navigation](#header-and-navigation) and the [analytics preference button](#analytics-preference-button), none of these components is built yet.
 
 | Item | Measurement |
 |---|---|
@@ -281,6 +281,18 @@ Menu transitions run only after a user action, never on page load or breakpoint 
 - The toggle appears, and the links collapse, only after the module initialises.
 - A small inline script in `head.njk` hides the mobile links while the module loads, to avoid a flash. They reappear if it does not initialise by `DOMContentLoaded`, or after 4 seconds if the request stalls.
 
+### Analytics preference button
+
+Implemented in `analytics-preference.css`, on the privacy page only.
+
+- `--color-accent` background with `--color-on-accent` text.
+- Manrope 500, 18px, line height 1.3 (the button label style).
+- `--radius-button`, at least `--button-min-height` (52px) high, `--space-3` by `--space-6` padding.
+- Flat, with no hover movement. Focus uses the global outline.
+- A text status above it states whether analytics is on, so state never relies on colour.
+
+The footer's "Privacy policy" link looks like the other footer links. On the privacy page it uses `--color-accent` (`aria-current="page"`).
+
 ## 12. Responsive implementation guidance
 
 **Write desktop first.** Base styles target wide screens; adapt them for narrower ones with `@media (width < …)`. Do not use `min-width` or `width >= …` queries, including in JavaScript `matchMedia`. Feature queries such as `prefers-reduced-motion` and `hover` are unaffected.
@@ -331,6 +343,11 @@ The palette is unchanged. Consequently:
 - Reconciliation with the earlier design documents noted at the top.
 
 ## 15. Change log
+
+### 30 December 2026
+
+- Added the privacy page's [analytics preference button](#analytics-preference-button) and the `--button-min-height` token.
+- Added the footer "Privacy policy" link and its current-page colour.
 
 ### 29 December 2026
 

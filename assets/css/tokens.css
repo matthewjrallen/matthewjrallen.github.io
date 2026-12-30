@@ -80,6 +80,7 @@
   --container-gutter: clamp(1.25rem, 4vw, 3rem);
   --header-height: 6.25rem;
   --touch-target: 2.75rem;
+  --button-min-height: 3.25rem;
 
   /* Corner radii */
   --radius-button: 0.75rem;

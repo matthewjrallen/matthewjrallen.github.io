@@ -1,0 +1,60 @@
+---
+layout: layouts/page.njk
+title: Privacy policy
+description: What data matthewallen.me processes, why, and how to turn off analytics.
+permalink: /privacy/
+---
+<p>Last updated: <time datetime="2026-12-30">30 December 2026</time>.</p>
+
+<p>This website is run by Matthew Allen, who is based in the United Kingdom and is the controller of the personal data described here. It does not use cookies, advertising or cross-site tracking.</p>
+
+<h2>Contacting me</h2>
+<p>For privacy questions, requests or complaints, send a private message through one of these profiles:</p>
+<ul>
+  {% for link in site.social %}
+  {% if link.text != "GitHub" %}
+  <li><a href="{{ link.url }}">{{ link.text }}</a></li>
+  {% endif %}
+  {% endfor %}
+</ul>
+
+<h2>Website analytics</h2>
+<p>I use PostHog to count visits and to see which pages and links are used, so that I can improve the site. It runs without cookies, and does not keep an identifier in your browser or build a profile of you.</p>
+
+<h3>What is collected</h3>
+<ul>
+  <li>The pages you view, their titles, and the date and time.</li>
+  <li>The website that referred you (its address only, not the page), and campaign tags in a link: <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code> and <code>utm_content</code>. Other parts of a web address’s query string are removed.</li>
+  <li>Your browser, operating system and type of device, including the user agent string your browser sends, screen and window size, language and time zone.</li>
+  <li>Clicks on download, GitHub, social media and other external links, with the destination’s domain name. A download click does not show whether the download finished.</li>
+  <li>Your IP address, which reaches PostHog with every request. PostHog uses it, with your user agent and a secret value that changes daily, to create a one-way code for counting visitors. It is removed before events are stored, and is not used to work out your location.</li>
+</ul>
+<p>The analytics does not collect names, email addresses, anything you type, clipboard contents or recordings of your visit.</p>
+
+<h3>Lawful basis</h3>
+<p>I rely on my legitimate interest in understanding how this site is used and improving it (Article 6(1)(f) of the UK GDPR and EU GDPR). I do not ask for consent first. The information is used only for statistics about the site, it is kept to the minimum described above, and you can object at any time using the control below.</p>
+
+<h3>Who processes it, and where</h3>
+<p><a href="https://posthog.com/privacy">PostHog, Inc.</a> processes this data on my behalf, on its EU Cloud, which stores it in Frankfurt, Germany. PostHog is a United States company and uses <a href="https://posthog.com/subprocessors">its own subprocessors</a>, including Cloudflare, whose worldwide network carries data in transit. This means data can be processed outside the UK and European Economic Area. PostHog’s <a href="https://posthog.com/dpa">data processing agreement</a> covers those transfers with the EU Standard Contractual Clauses, the UK International Data Transfer Addendum and the Data Privacy Framework, including its UK Extension.</p>
+
+<h3>How long it is kept</h3>
+<p>Analytics events are kept for one year. PostHog deletes expired events in batches, so deletion may happen some time after that.</p>
+
+<h2 id="analytics-preference-title">Your analytics preference</h2>
+<p>You can turn analytics off, and back on, for this browser. The only thing stored is your choice to turn it off, in your browser’s local storage. It is never sent anywhere, and clearing this site’s data removes it.</p>
+<p>Analytics is also off automatically if your browser sends a Global Privacy Control or Do Not Track signal.</p>
+
+<section class="analytics-preference" aria-labelledby="analytics-preference-title">
+  <p class="analytics-preference__fallback">This control needs JavaScript. Without JavaScript, no analytics are collected.</p>
+  <div class="analytics-preference__control" hidden>
+    <p class="analytics-preference__status" role="status"></p>
+    <button class="analytics-preference__button" type="button"></button>
+  </div>
+</section>
+
+<h2>Hosting</h2>
+<p>The site is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, you can ask to access, correct, delete or restrict the use of your personal data, to receive a copy of it, and to object to its use. Because the analytics does not identify you, I may be unable to find records that relate to you without more information.</p>
+<p>If you complain to me, I will acknowledge it within 30 days and tell you the outcome. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a> in the UK, or to the data protection authority where you live in the European Economic Area.</p>

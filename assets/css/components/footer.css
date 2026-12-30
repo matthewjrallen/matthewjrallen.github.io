@@ -40,6 +40,10 @@
 			color: var(--color-muted);
 		}
 
+		&[aria-current] {
+			color: var(--color-accent);
+		}
+
 		@media (hover: hover) {
 			&:hover {
 				color: var(--color-accent);

@@ -68,7 +68,7 @@ Do not add Sass, Gulp, Webpack, Vite, Tailwind, Bootstrap, React or other unnece
 - Semantic HTML, logical headings, landmarks, skip link, keyboard access, visible focus, current-page states, reduced motion.
 - Meaningful alt text and explicit image dimensions; lazy-load below-the-fold images.
 - Unique titles and meta descriptions; canonical URLs on `https://matthewallen.me`; no empty or invalid metadata; no unverified structured data.
-- No analytics, tracking, third-party cookies, external fonts or render-blocking third-party scripts.
+- No analytics or tracking other than the approved cookieless PostHog integration (see README), and no third-party cookies, external fonts or render-blocking third-party scripts. Keep `src/privacy.njk` accurate when changing what is collected.
 - No GitHub path prefix: the site is served from a custom domain root.
 
 ## Validation

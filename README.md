@@ -8,6 +8,7 @@ Matthew Allen's personal website. The technical and design-system foundations ar
 - Native CSS with custom properties and cascade layers
 - ES modules and jQuery
 - esbuild for bundling and minification
+- Cookieless [PostHog analytics](#analytics)
 - GitHub Actions and GitHub Pages
 
 ## Directory structure
@@ -35,7 +36,7 @@ nvm install
 nvm use
 ```
 
-`package.json` approves esbuild's install script for a specific version. After upgrading esbuild, run `npm install-scripts approve esbuild`.
+`package.json` approves esbuild's install script for a specific version. After upgrading esbuild, run `npm install-scripts approve esbuild`. The install script of `core-js` (a `posthog-js` dependency) is denied, as it only prints a funding message.
 
 ## Local development
 
@@ -142,7 +143,106 @@ Styles are written desktop first: base rules target wide screens, and `@media (w
 
 ## JavaScript and jQuery
 
-`assets/js/main.js` initialises feature modules from `assets/js/modules/`. Each module imports jQuery itself (`import $ from "jquery";`), and esbuild bundles a single copy. jQuery is not exposed globally. Content and navigation must work without JavaScript.
+`assets/js/main.js` initialises feature modules from `assets/js/modules/`. Each module imports jQuery itself (`import $ from "jquery";`), and esbuild bundles a single copy. jQuery is not exposed globally. Content and navigation must work without JavaScript. Dynamic `import()` calls are split into separate files under `assets/js/chunks/`.
+
+## Analytics
+
+[PostHog](https://posthog.com/docs/libraries/js) (EU Cloud) provides cookieless web analytics through the `posthog-js` package.
+
+| File | Purpose |
+|---|---|
+| `assets/js/config/analytics.js` | Project token, hosts, production hostname and preference key |
+| `assets/js/modules/analytics.js` | Loading, privacy checks, sanitising, link tracking and `trackEvent()` |
+| `assets/js/modules/analytics-preference.js` | The on/off control on `/privacy/` |
+| `src/privacy.njk` | Privacy policy |
+
+### How it works
+
+The SDK is a separate file, downloaded after the page only when **all** of these are true:
+
+- the hostname is exactly `matthewallen.me` (so never on localhost, previews or staging)
+- the token starts with `phc_`
+- the browser sends neither Global Privacy Control nor Do Not Track
+- the visitor has not turned analytics off, and `localStorage` is readable
+
+It uses `cookieless_mode: "always"`, memory-only persistence and no person profiles. Autocapture, session replay, heatmaps, feature flags, surveys, exception capture, rage and dead clicks, web vitals, page-leave events and remote code loading are off. The slim build also leaves their code out, so turning one on needs an extension bundle as well as a setting.
+
+Before an event is sent, query strings are removed apart from `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content`; fragments, ad click IDs and search keywords are removed; referrers from other sites are cut to their origin; and UTM values or path segments containing `@` are dropped or redacted. Do not put personal information in URLs, page titles or event properties.
+
+### Setup
+
+1. In [PostHog](https://eu.posthog.com), create a project on **EU Cloud** and copy its project token into `assets/js/config/analytics.js`. The token is public and safe to commit. Never add a personal API key (`phx_…`). No GitHub Actions secrets or workflow changes are needed.
+2. Turn on **Settings → Project → Web analytics → Enable cookieless tracking** and save. PostHog rejects cookieless events until this is on.
+3. In the project settings, turn on **Discard client IP data**.
+4. Generate and sign the [data processing agreement](https://app.posthog.com/legal). The privacy policy relies on it.
+5. Check the retention period. The privacy policy says one year (free plan); update it if the plan changes.
+
+### Custom events
+
+Links are tracked automatically, one event per click:
+
+| Event | When |
+|---|---|
+| `app_download_clicked` | A `.dmg` or `.pkg` link, or a link marked with this event |
+| `github_link_clicked` | A link to `github.com` or `gist.github.com` |
+| `social_link_clicked` | A link to a known social network (see `socialPlatforms`) |
+| `external_link_clicked` | Any other link to another website |
+
+`data-analytics-event` overrides the automatic choice. Other `data-analytics-*` attributes become snake_case properties:
+
+```html
+<a href="https://github.com/matthewjrallen/example/releases/latest/download/Example.zip"
+   data-analytics-event="app_download_clicked"
+   data-analytics-app-name="Example">Download Example</a>
+```
+
+Mark every download that is not a `.dmg` or `.pkg`, and give each an `app_name`. The event records a click, not a completed download. For a social network the module does not know, set `data-analytics-event="social_link_clicked"` and `data-analytics-social-platform`.
+
+The same attributes work on buttons. From JavaScript:
+
+```js
+import { trackEvent } from "./analytics.js";
+
+trackEvent("contact_form_opened", { form_name: "enquiry" });
+```
+
+Use snake_case names, never include personal information, and describe any new kind of data in the privacy policy.
+
+### Disabling analytics
+
+- **For everyone:** set `token` to `""` in `assets/js/config/analytics.js`, deploy, and update the privacy policy.
+- **For one browser:** use the control on `/privacy/`.
+
+The opt-out is stored as `analytics-preference: "off"` in `localStorage`. PostHog ignores its own opt-out methods in cookieless mode, so the module never initialises the SDK, or stops it sending, by itself. Stopping an already loaded SDK relies on its internal `__loaded` flag: after upgrading `posthog-js`, check that nothing is sent after opting out.
+
+### Verifying in production
+
+1. Visit <https://matthewallen.me/?utm_source=test> with content blockers, GPC and DNT off.
+2. In developer tools → **Network**, expect one request to `https://eu.i.posthog.com/e/` per page, and one for each tracked click. No request should go to another PostHog host.
+3. In **Application** (or **Storage**), expect no cookies, local storage, session storage or IndexedDB entries.
+4. In PostHog → **Activity**, check that `$pageview` has `$cookieless_mode: true`, a clean `$current_url` and `utm_source: test`.
+5. Turn analytics off on `/privacy/` and confirm that no further requests appear.
+
+Events from automated or headless browsers are discarded by the SDK's bot filter.
+
+### Limitations of cookieless tracking
+
+- Visitors are counted using a hash with a salt that changes daily, so returning visitors count again on a new day. Weekly and monthly unique numbers are inflated, and devices cannot be linked.
+- People sharing an IP address and browser may be counted as one.
+- There is no location data or server-side bot detection, so PostHog's world map is empty.
+- Page-leave events are off, so bounce rate and visit duration are less accurate. Set `capture_pageleave: true` to change this.
+- Content blockers, GPC, DNT and opting out reduce the totals. This is intentional: do not add a proxy or other workaround.
+
+### Privacy law and prior consent
+
+This setup reduces data collection; it does not by itself make the site compliant with UK GDPR, EU GDPR or PECR. It analyses without asking first and offers an opt-out. The UK's PECR exception for statistical purposes has conditions, and other countries, including many in the EU, may require consent. Check which rules apply to your visitors.
+
+To require prior consent:
+
+1. In `analytics.js`, make `readPreference()` return `"on"` only when the stored value is `"on"`, and `"off"` otherwise.
+2. In `setAnalyticsEnabled()`, store `"on"` instead of removing the key.
+3. Add a prompt with equally prominent accept and decline buttons that calls `setAnalyticsEnabled()`. It must follow [DESIGN.md](./DESIGN.md) and needs design approval.
+4. Update the privacy policy's lawful basis to consent, including how to withdraw it.
 
 ## Design system documentation
 

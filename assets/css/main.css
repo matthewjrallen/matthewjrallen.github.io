@@ -11,4 +11,5 @@
 @import "./components/header.css" layer(components);
 @import "./components/footer.css" layer(components);
 @import "./components/navigation.css" layer(components);
+@import "./components/analytics-preference.css" layer(components);
 @import "./utilities.css" layer(utilities);
