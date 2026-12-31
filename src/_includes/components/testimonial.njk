@@ -1,0 +1,21 @@
+{% macro testimonial(item) %}
+	<figure class="testimonial section">
+
+		<div class="testimonial__icon" aria-hidden="true">
+			<span class="testimonial__icon" aria-hidden="true">“</span>
+		</div>
+
+		<blockquote class="testimonial__quote">
+			<p>{{ item.quote }}</p>
+		</blockquote>
+
+		<figcaption class="testimonial__attribution">
+			<span class="testimonial__author">{{ item.author }}</span>
+
+			{% if item.company %}
+				<span class="testimonial__company metadata">{{ item.company }}</span>
+			{% endif %}
+		</figcaption>
+
+	</figure>
+{% endmacro %}

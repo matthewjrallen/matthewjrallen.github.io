@@ -4,6 +4,9 @@ title: Matthew Allen
 description: Personal website of Matthew Allen.
 ---
 
+{% from "components/testimonial.njk" import testimonial %}
 {% from "components/cta.njk" import cta %}
+
+{{ testimonial(testimonials.happyCakes) }}
 
 {{ cta() }}

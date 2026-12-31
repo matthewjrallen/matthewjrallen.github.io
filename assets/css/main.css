@@ -7,10 +7,12 @@
 @import "./typography.css" layer(base);
 @import "./layouts/site.css" layer(layout);
 @import "./components/skip-link.css" layer(components);
+@import "./components/testimonial.css" layer(components);
 @import "./components/button.css" layer(components);
 @import "./components/cta.css" layer(components);
 @import "./components/logo.css" layer(components);
 @import "./components/header.css" layer(components);
 @import "./components/footer.css" layer(components);
 @import "./components/navigation.css" layer(components);
+@import "./pages/contact.css" layer(page);
 @import "./utilities.css" layer(utilities);
